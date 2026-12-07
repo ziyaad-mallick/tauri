@@ -712,8 +712,7 @@ fn build_nsis_app_installer(
       );
     }
     WebviewInstallMode::OfflineInstaller { silent: _ } => {
-      let webview2_installer_path =
-        download_webview2_offline_installer(&tauri_tools_path.join(arch), arch)?;
+      let webview2_installer_path = download_webview2_offline_installer(tauri_tools_path, arch)?;
       data.insert("webview2_installer_path", to_json(webview2_installer_path));
     }
     _ => {}
