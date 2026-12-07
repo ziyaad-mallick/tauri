@@ -303,11 +303,11 @@ importers:
         specifier: ^4.0.2
         version: 4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       appium-uiautomator2-driver:
-        specifier: ^10.4.2
+        specifier: ^10.4.3
         version: 10.4.3(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
       appium-xcuitest-driver:
-        specifier: ^13.8.5
-        version: 13.8.5(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+        specifier: ^13.8.6
+        version: 13.8.6(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -2421,8 +2421,8 @@ packages:
       - io.appium.settings
       - teen_process
 
-  appium-xcuitest-driver@13.8.5:
-    resolution: {integrity: sha512-ueBnArLIB1ESV//SHlsUprwAYMtpZXVimiYh4B0k1X995s9zXmrqEB58Na2RibDnDM2hrQriXZ4bnhqhUJEx1A==}
+  appium-xcuitest-driver@13.8.6:
+    resolution: {integrity: sha512-Ed8zlB7dJrmzTknQ8Q1VnXz1LuoFnHy4dVJGW4QwxatQygeOJjEtBetYtV0ZNSwdCckmBFJBdR3/qskvQrctBA==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0, npm: '>=10'}
     peerDependencies:
       appium: ^4.0.0
@@ -2436,7 +2436,6 @@ packages:
       - appium-xcode
       - asyncbox
       - axios
-      - commander
       - dayjs
       - js2xmlparser2
       - lru-cache
@@ -6582,7 +6581,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  appium-xcuitest-driver@13.8.5(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
+  appium-xcuitest-driver@13.8.6(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)):
     dependencies:
       appium: 4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
     optionalDependencies:
