@@ -59,18 +59,32 @@ pub fn download_webview2_bootstrapper(base_path: &Path) -> crate::Result<PathBuf
   Ok(file_path)
 }
 
-pub fn download_webview2_offline_installer(base_path: &Path, arch: &str) -> crate::Result<PathBuf> {
+/// Downloads the WebView2 offline installer into the tools directory, unless it is already there.
+pub fn download_webview2_offline_installer(
+  tools_path: &Path,
+  arch: &str,
+) -> crate::Result<PathBuf> {
   let url = if arch == "x64" {
     WEBVIEW2_OFFLINE_INSTALLER_X64_URL
   } else {
     WEBVIEW2_OFFLINE_INSTALLER_X86_URL
   };
   let (guid, filename) = webview2_guid_path(url)?;
-  let dir_path = base_path.join(guid);
+  cached_webview2_offline_installer(tools_path, arch, &guid, &filename, || download(url))
+}
+
+fn cached_webview2_offline_installer(
+  tools_path: &Path,
+  arch: &str,
+  guid: &str,
+  filename: &str,
+  download: impl FnOnce() -> crate::Result<Vec<u8>>,
+) -> crate::Result<PathBuf> {
+  let dir_path = tools_path.join(arch).join(guid);
   let file_path = dir_path.join(filename);
   if !file_path.exists() {
     fs::create_dir_all(dir_path)?;
-    std::fs::write(&file_path, download(url)?)?;
+    std::fs::write(&file_path, download()?)?;
   }
   Ok(file_path)
 }
@@ -473,5 +487,49 @@ mod tests {
       assert!(starts_with_ignore_ascii_case(&system_dir, &expected));
       assert!(starts_with_ignore_ascii_case(&expected, &system_dir));
     }
+  }
+}
+
+#[cfg(test)]
+mod webview2_offline_installer_tests {
+  use super::*;
+
+  fn cached(tools: &Path, guid: &str, content: &'static [u8]) -> PathBuf {
+    cached_webview2_offline_installer(tools, "x64", guid, "setup.exe", || Ok(content.to_vec()))
+      .unwrap()
+  }
+
+  #[test]
+  fn installer_is_stored_in_the_tools_directory() {
+    let tools = tempfile::tempdir().unwrap();
+    let path = cached(tools.path(), "a-guid", b"installer");
+    assert_eq!(
+      path,
+      tools.path().join("x64").join("a-guid").join("setup.exe")
+    );
+    assert_eq!(fs::read(path).unwrap(), b"installer");
+  }
+
+  #[test]
+  fn installer_is_reused_when_it_already_exists() {
+    let tools = tempfile::tempdir().unwrap();
+    let first = cached(tools.path(), "a-guid", b"first");
+    let second =
+      cached_webview2_offline_installer(tools.path(), "x64", "a-guid", "setup.exe", || {
+        panic!("downloaded an installer that was already in the tools directory")
+      })
+      .unwrap();
+    assert_eq!(first, second);
+    assert_eq!(fs::read(second).unwrap(), b"first");
+  }
+
+  #[test]
+  fn a_new_runtime_release_gets_its_own_directory() {
+    let tools = tempfile::tempdir().unwrap();
+    let old = cached(tools.path(), "old-guid", b"old");
+    let new = cached(tools.path(), "new-guid", b"new");
+    assert_ne!(old, new);
+    assert_eq!(fs::read(old).unwrap(), b"old");
+    assert_eq!(fs::read(new).unwrap(), b"new");
   }
 }

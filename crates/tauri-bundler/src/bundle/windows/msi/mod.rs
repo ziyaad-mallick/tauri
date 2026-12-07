@@ -71,7 +71,7 @@ pub fn bundle_project(settings: &Settings, updater: bool) -> crate::Result<Vec<P
     get_and_extract_wix(&wix_path)?;
   }
 
-  build_wix_app_installer(settings, &wix_path, updater)
+  build_wix_app_installer(settings, &wix_path, &tauri_tools_path, updater)
 }
 
 // For Cross Platform Compilation.
@@ -459,6 +459,7 @@ fn run_light(
 pub fn build_wix_app_installer(
   settings: &Settings,
   wix_toolset_path: &Path,
+  tauri_tools_path: &Path,
   updater: bool,
 ) -> crate::Result<Vec<PathBuf>> {
   let arch = match settings.binary_arch() {
@@ -557,8 +558,7 @@ pub fn build_wix_app_installer(
       );
     }
     WebviewInstallMode::OfflineInstaller { silent: _ } => {
-      let webview2_installer_path =
-        download_webview2_offline_installer(&output_path.join(arch), arch)?;
+      let webview2_installer_path = download_webview2_offline_installer(tauri_tools_path, arch)?;
       data.insert("webview2_installer_path", to_json(webview2_installer_path));
     }
   }
