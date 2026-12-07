@@ -13,7 +13,7 @@ jobs:
           components: rustfmt
       - uses: Swatinem/rust-cache@v2
       - name: fmt
-        run: rustfmt --edition 2024 --check crates/tauri-bundler/src/bundle/windows/util.rs crates/tauri-bundler/src/bundle/windows/msi/mod.rs crates/tauri-bundler/src/bundle/windows/nsis/mod.rs
+        run: rustfmt --edition 2024 --config newline_style=Auto --check crates/tauri-bundler/src/bundle/windows/util.rs crates/tauri-bundler/src/bundle/windows/msi/mod.rs crates/tauri-bundler/src/bundle/windows/nsis/mod.rs
       - name: new tests
         run: cargo test -p tauri-bundler --lib webview2_offline_installer_tests -- --nocapture
       - name: all bundler tests
